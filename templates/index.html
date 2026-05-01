@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Classifier</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        .result {
+            margin-top: 20px;
+        }
+
+        .prediction {
+            font-size: 20px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .confidence {
+            font-size: 16px;
+            color: #555;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+
+        /* Confidence bar */
+        .bar-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .bar {
+            height: 12px;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            width: {{ confidence if confidence else 0 }}%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Upload Image for Prediction</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if prediction %}
+        <div class="result">
+            <p class="prediction">Prediction: {{ prediction }}</p>
+            <p class="confidence">Confidence: {{ confidence }}%</p>
+
+            <div class="bar-container">
+                <div class="bar"></div>
+            </div>
+
+            <img src="{{ image_path }}">
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
